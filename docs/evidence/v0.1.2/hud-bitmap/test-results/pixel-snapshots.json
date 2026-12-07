@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-08-13T05:29:44.385Z",
+  "runtime": "v26.3.0",
+  "workingDirectory": "<repository>/app",
+  "logicalCanvas": {
+    "width": 576,
+    "height": 288
+  },
+  "sdkAudit": {
+    "installedSdk": "0.0.12",
+    "imageContainerMaxUnits": {
+      "width": 288,
+      "height": 144
+    },
+    "bridgeIntegrated": true,
+    "imageContainer": {
+      "xPosition": 0,
+      "yPosition": 72,
+      "width": 288,
+      "height": 144
+    },
+    "featureDefault": "off"
+  },
+  "performance": {
+    "samples": 280,
+    "meanFrameMs": 1.467,
+    "p95FrameMs": 1.84,
+    "maximumFrameMs": 2.707099999999997,
+    "meanPngEncodeMs": 3.525,
+    "p95PngEncodeMs": 4.135,
+    "estimatedMeanRenderAndEncodeMs": 4.992
+  },
+  "memory": {
+    "rgbaFrameBytes": 663552,
+    "gray8FrameBytes": 165888,
+    "gray4FrameBytes": 82944,
+    "measuredRssDeltaBytes": 185282560,
+    "measuredExternalDeltaBytes": 32645735
+  },
+  "refreshPolicy": {
+    "signatureDeduplication": true,
+    "minimumFrameIntervalMs": 500,
+    "maximumRecommendedHz": 2,
+    "locationCallbackTriggersUnconditionalRender": false
+  },
+  "sdkFrames": [
+    {
+      "id": "fixed-test-frame",
+      "width": 288,
+      "height": 144,
+      "pngBytes": 1508,
+      "pngSha256": "cdb46db6e2964c788c903af727bed01a4888ef7cfb66d305495dbc64cc1252b4",
+      "rgbaSha256": "4b3691e8b4a4f8063462413d7c562ee7b305671fcbbc6875a4bcecd13485d302"
+    },
+    {
+      "id": "route-layer-left-turn",
+      "width": 288,
+      "height": 144,
+      "pngBytes": 1124,
+      "pngSha256": "d96b257ad70eb45861ba0ee05199ad9aefaad3df3142bcdd36680dba87f96e0f",
+      "rgbaSha256": "6f83c9284f28ef825841a30458d3ec9b2285eadf79ab2953addcf3a89a00038f"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "straight",
+      "label": "直行",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 4107,
+      "pngSha256": "76c2eac51d34608b701bad7fc8d5ac6999221d588df0a67beb9b704e874d0ab0",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "896a84f49f79b9e33ff5659095b47e9f3a241e3b26729e3e3659d402afe7fdd2",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.397,
+      "p95FrameMs": 1.706,
+      "meanPngEncodeMs": 3.336,
+      "p95PngEncodeMs": 3.825,
+      "frameSignatureSha256": "0888c5faa74606d2eaf6d5cbed8f14a16e319041116275841fe4c512d0c4585c"
+    },
+    {
+      "id": "left-turn",
+      "label": "左转",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 4817,
+      "pngSha256": "c8e113272acd9997b36c3e10ce4dc1b2b4da1fb92552c9d844305af269125948",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "c09220a18b5151697292a934949f3670bf725ebc20418260e9ab2d3423ba4d62",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.577,
+      "p95FrameMs": 2.053,
+      "meanPngEncodeMs": 3.48,
+      "p95PngEncodeMs": 3.636,
+      "frameSignatureSha256": "c98354bb8f39a36f2b75e0c6ec47d9b4663f5b61f32cd58ab3bf0c0bf484f217"
+    },
+    {
+      "id": "right-turn",
+      "label": "右转",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 5008,
+      "pngSha256": "6d6c44f6379792b602af833be0ec3f3812285e02b3f4773b0e1bb498c2ad5e6e",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "fb1503c1d4cac26292365fa1dd07e6d089a5e487909e6364e7e48f7cfb958895",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.459,
+      "p95FrameMs": 1.973,
+      "meanPngEncodeMs": 3.836,
+      "p95PngEncodeMs": 5.382,
+      "frameSignatureSha256": "5b0ad5a95fb220f90356a94fe278085856add4d2d85c48c832e67a8cc041279d"
+    },
+    {
+      "id": "curve",
+      "label": "曲线",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 5649,
+      "pngSha256": "a97160ab85db41a69e4d8c4185c54d5c0bc0598dd743e7bd26feb0817229e083",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "1d04187fce192be9ae635ac6634cacecb8bb5f6c8e9d8237605d0fa37328fe76",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.467,
+      "p95FrameMs": 1.591,
+      "meanPngEncodeMs": 3.52,
+      "p95PngEncodeMs": 4.01,
+      "frameSignatureSha256": "bcba9121094b277c00223f97e1c9a9adf1eaf6ae398fe09c5127fac4d7d617bf"
+    },
+    {
+      "id": "uturn",
+      "label": "掉头",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 5271,
+      "pngSha256": "f1f1dfed34b2e33c2946715009dfc1fda6b480318e111ee367f052092bdabb72",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "d421a89dbe793d1a4d335547216ac31f3544597e4ce0e3c3ae771fdf6dd5b60b",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.489,
+      "p95FrameMs": 1.84,
+      "meanPngEncodeMs": 3.756,
+      "p95PngEncodeMs": 4.164,
+      "frameSignatureSha256": "95e020568ab2c5ef318733f7de63a81e368b5d43f6d50b8c792f7040daafef75"
+    },
+    {
+      "id": "long-chinese",
+      "label": "超长中文",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 6005,
+      "pngSha256": "8b91d7edb9bbd38258d86e506cf8eaee15a70ab7aff207de7be1a6c4ae9d02fe",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "f7e699ebb096b09bcba1f6922df2e8e6bbfd59e19c8ca97eb30ad677569a5398",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.594,
+      "p95FrameMs": 2.081,
+      "meanPngEncodeMs": 3.451,
+      "p95PngEncodeMs": 3.666,
+      "frameSignatureSha256": "014d6ccc95da487d8002e2219586bc677ed2867ee4cbd4cd6b5626cd303d0a66"
+    },
+    {
+      "id": "no-next-step",
+      "label": "无下一步",
+      "width": 576,
+      "height": 288,
+      "pngBytes": 3687,
+      "pngSha256": "11ba87b119015afed7f70b74ba32c1ea4811d24d5bd6bd3d3a93c2d84ad24454",
+      "rgbaBytes": 663552,
+      "rgbaSha256": "f4c7df1e8cd3b4f5396bfdd759c56fae3670bae5aaf638e32cfebb6455a91171",
+      "gray8Bytes": 165888,
+      "gray4Bytes": 82944,
+      "meanFrameMs": 1.284,
+      "p95FrameMs": 1.511,
+      "meanPngEncodeMs": 3.297,
+      "p95PngEncodeMs": 3.786,
+      "frameSignatureSha256": "1b6f38b12a579ed840fdb8c3de2b42ca0a6f000f674b1ddfd13b44cb543b7724"
+    }
+  ]
+}

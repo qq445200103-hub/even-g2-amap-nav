@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>EVEN G2 高德步行导航</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">EVEN G2 × 高德地图</p>
+        <h1>步行导航</h1>
+      </div>
+      <button class="connection-badge" id="settingsButton" type="button" aria-label="打开设置">
+        <span class="connection-dot" id="connectionDot"></span>
+        <span id="connectionText">手机模式</span>
+      </button>
+    </header>
+
+    <section class="status-banner" id="statusBanner" data-tone="neutral" aria-live="polite">
+      <span class="status-pulse" aria-hidden="true"></span>
+      <span id="statusText">准备开始</span>
+    </section>
+
+    <section class="key-gate hidden" id="keyGate">
+      <span class="section-number">01</span>
+      <div class="section-heading">
+        <div><p class="kicker">首次设置</p><h2>连接高德 Web 服务</h2></div>
+        <p>Key 只保存在本机，不会显示完整值或写入项目。</p>
+      </div>
+      <div class="key-entry">
+        <input id="firstKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 Web 服务 Key">
+        <button class="primary-button compact" id="firstKeySave" type="button">保存并校验</button>
+      </div>
+    </section>
+
+    <section class="search-section" id="searchSection">
+      <span class="section-number">01</span>
+      <div class="section-heading">
+        <div><p class="kicker">目的地</p><h2>要走到哪里？</h2></div>
+        <p>输入中文地名、商场、车站或详细地址。</p>
+      </div>
+      <form class="search-form" id="searchForm">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="例如：深圳市民中心">
+        </label>
+        <button class="primary-button" id="searchButton" type="submit">搜索</button>
+      </form>
+      <div class="results" id="results" aria-live="polite">
+        <div class="empty-state">
+          <strong>等待目的地</strong>
+          <span>搜索结果会显示名称和地址</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-card hidden" id="routeCard">
+      <div class="route-card-topline">
+        <span class="route-state">步行路线</span>
+        <span id="routeDestination">—</span>
+      </div>
+      <div class="route-metrics">
+        <strong id="routeDistance">—</strong>
+        <span id="routeDuration">—</span>
+      </div>
+      <p id="routeAddress">—</p>
+      <button class="primary-button full" id="startButton" type="button">开始导航</button>
+    </section>
+
+    <section class="navigation-card hidden" id="navigationCard">
+      <div class="navigation-head">
+        <div><p class="kicker">导航中</p><h2 id="navigationDestination">—</h2></div>
+        <span class="live-chip"><i></i> LIVE</span>
+      </div>
+      <div class="phone-hud" id="phoneHud">
+        <div class="phone-primary"><span id="phoneArrow">↑</span><strong id="phoneDistance">—</strong></div>
+        <p id="phoneCurrent">正在定位…</p>
+        <p id="phoneNext">请留意周围道路</p>
+      </div>
+      <div class="navigation-meta">
+        <span id="navigationProgress">第 1 步</span>
+        <span id="navigationAccuracy">定位精度 —</span>
+      </div>
+      <button class="stop-button" id="stopButton" type="button">停止导航</button>
+    </section>
+
+    <p class="safety-note">步行时请始终观察真实道路和交通信号，HUD 仅作辅助提示。</p>
+  </main>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog" class="settings-sheet">
+      <div class="settings-header"><div><p class="kicker">本机设置</p><h2>高德与 HUD</h2></div><button class="icon-button" value="close" aria-label="关闭">×</button></div>
+      <section>
+        <label>高德 Web 服务 Key</label>
+        <p class="settings-hint" id="keyStatus">未配置</p>
+        <input id="settingsKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="输入新 Key 以覆盖本机设置">
+        <div class="settings-actions">
+          <button class="secondary-button" id="overwriteKeyButton" type="button">覆盖并校验</button>
+          <button class="danger-button" id="clearKeyButton" type="button">清除本机 Key</button>
+        </div>
+      </section>
+      <section>
+        <label for="hudRouteImageMode">G2 路线骨架（实验）</label>
+        <p class="settings-hint" id="hudRouteImageStatus">默认关闭；文字 HUD 始终保留。</p>
+        <select id="hudRouteImageMode">
+          <option value="off">关闭，仅文字 HUD</option>
+          <option value="test">固定测试帧</option>
+          <option value="dynamic">动态路线（先验证测试帧）</option>
+        </select>
+        <div class="settings-actions">
+          <button class="secondary-button" id="confirmHudImageTestButton" type="button" disabled>测试帧方向和尺寸正确</button>
+        </div>
+      </section>
+      <section>
+        <label>G2 HUD 模拟场景</label>
+        <div class="scenario-buttons" id="scenarioButtons"></div>
+        <div class="g2-stage compact-stage" id="settingsHudStage">
+          <div class="g2-vignette"></div>
+          <div class="g2-hud">
+            <div class="g2-primary"><span data-hud="arrow">→</span><strong data-hud="distance">120m</strong></div>
+            <p data-hud="current">右转进入人民路</p>
+            <p data-hud="next">下一步 ← 建设路</p>
+          </div>
+        </div>
+      </section>
+      <section class="diagnostics-settings">
+        <div class="diagnostics-heading">
+          <div>
+            <label for="diagnosticsEnabled">导航诊断</label>
+            <p class="settings-hint" id="diagnosticsStatus">默认关闭；仅在排查问题时临时开启。</p>
+          </div>
+          <label class="switch-control">
+            <input id="diagnosticsEnabled" type="checkbox">
+            <span aria-hidden="true"></span>
+            <em>开启</em>
+          </label>
+        </div>
+        <div class="diagnostics-panel hidden" id="diagnosticsPanel">
+          <p class="privacy-callout">仅保存相对首个记录点的米制偏移，不保存绝对坐标或 Key；位置数据仍属敏感信息。</p>
+          <pre id="diagnosticsLog">等待导航位置更新…</pre>
+          <div class="settings-actions">
+            <button class="secondary-button" id="clearDiagnosticsButton" type="button">清空记录</button>
+            <button class="primary-button" id="exportDiagnosticsButton" type="button" disabled>导出诊断</button>
+          </div>
+        </div>
+      </section>
+      <p class="version" id="versionText"></p>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="diagnosticsExportDialog">
+    <form method="dialog" class="confirm-sheet">
+      <p class="kicker">导出前确认</p>
+      <h2>位置属于敏感信息</h2>
+      <p>导出文件只含相对距离与导航状态，但仍可能反映你的行走轨迹。请仅发给可信任的排障人员。</p>
+      <div class="settings-actions">
+        <button class="secondary-button" value="cancel">取消</button>
+        <button class="primary-button" id="confirmDiagnosticsExport" value="confirm">确认导出</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section class="mock-hud-page hidden" id="mockHudPage">
+    <div class="mock-toolbar"><span>G2 HUD 模拟器</span><div id="mockPageButtons"></div></div>
+    <div class="g2-device-frame">
+      <div class="g2-stage" id="mockHudStage">
+        <div class="g2-vignette"></div>
+        <div class="g2-hud">
+          <div class="g2-primary"><span data-hud="arrow">→</span><strong data-hud="distance">120m</strong></div>
+          <p data-hud="current">右转进入人民路</p>
+          <p data-hud="next">下一步 ← 建设路</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

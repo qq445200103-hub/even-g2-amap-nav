@@ -1,0 +1,33 @@
+{
+  "coordinateSystem": "GCJ-02",
+  "privacy": "All points are relative meter offsets from a generic synthetic origin.",
+  "normal-turns": [
+    { "eastM": 5, "northM": 0, "timestampMs": 0, "accuracyM": 5 },
+    { "eastM": 38, "northM": 0, "timestampMs": 1000, "accuracyM": 5 },
+    { "eastM": 57, "northM": 2, "timestampMs": 2000, "accuracyM": 5 },
+    { "eastM": 58, "northM": 6, "timestampMs": 3000, "accuracyM": 5 },
+    { "eastM": 58, "northM": 46, "timestampMs": 4000, "accuracyM": 6 },
+    { "eastM": 60, "northM": 59, "timestampMs": 5000, "accuracyM": 6 },
+    { "eastM": 65, "northM": 60, "timestampMs": 6000, "accuracyM": 5 },
+    { "eastM": 96, "northM": 60, "timestampMs": 7000, "accuracyM": 5 }
+  ],
+  "off-route-then-reroute": [
+    { "eastM": 8, "northM": 0, "timestampMs": 0, "accuracyM": 5 },
+    { "eastM": 20, "northM": 31, "timestampMs": 1000, "accuracyM": 5 },
+    { "eastM": 20, "northM": 31, "timestampMs": 5900, "accuracyM": 5 },
+    { "eastM": 20, "northM": 31, "timestampMs": 6100, "accuracyM": 5 },
+    { "eastM": 45, "northM": 38, "timestampMs": 7100, "accuracyM": 5 }
+  ],
+  "arrival": [
+    { "eastM": 8, "northM": 0, "timestampMs": 0, "accuracyM": 5 },
+    { "eastM": 57, "northM": 2, "timestampMs": 1000, "accuracyM": 5 },
+    { "eastM": 58, "northM": 6, "timestampMs": 2000, "accuracyM": 5 },
+    { "eastM": 58, "northM": 55, "timestampMs": 3000, "accuracyM": 5 },
+    { "eastM": 61, "northM": 60, "timestampMs": 4000, "accuracyM": 5 },
+    { "eastM": 66, "northM": 60, "timestampMs": 5000, "accuracyM": 5 },
+    { "eastM": 115, "northM": 60, "timestampMs": 6000, "accuracyM": 5 },
+    { "eastM": 116, "northM": 60, "timestampMs": 10900, "accuracyM": 5 },
+    { "eastM": 116, "northM": 60, "timestampMs": 11100, "accuracyM": 5 },
+    { "eastM": 150, "northM": 100, "timestampMs": 13000, "accuracyM": 5 }
+  ]
+}

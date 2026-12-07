@@ -1,0 +1,63 @@
+[
+  {
+    "id": "straight",
+    "label": "直行",
+    "positionM": [0, 55],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿测试大道向前直行", "roadName": "测试大道", "pointsM": [[0, 0], [0, 100], [0, 220], [0, 240]] }
+    ]
+  },
+  {
+    "id": "left-turn",
+    "label": "左转",
+    "positionM": [0, 55],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿测试大道向前直行", "roadName": "测试大道", "pointsM": [[0, 0], [0, 100]] },
+      { "maneuver": "left", "instruction": "左转进入示例西路", "roadName": "示例西路", "pointsM": [[0, 100], [-80, 100], [-150, 120]] }
+    ]
+  },
+  {
+    "id": "right-turn",
+    "label": "右转",
+    "positionM": [0, 45],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿测试大道向前直行", "roadName": "测试大道", "pointsM": [[0, 0], [0, 105]] },
+      { "maneuver": "right", "instruction": "右转进入示例东路", "roadName": "示例东路", "pointsM": [[0, 105], [85, 105], [145, 130]] }
+    ]
+  },
+  {
+    "id": "curve",
+    "label": "曲线",
+    "positionM": [0, 30],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿测试弯道继续前行", "roadName": "测试弯道", "pointsM": [[0, 0], [0, 45], [18, 75], [34, 105], [20, 135], [-12, 165], [-18, 210]] },
+      { "maneuver": "right", "instruction": "右转进入终点通道", "roadName": "终点通道", "pointsM": [[-18, 210], [35, 215]] }
+    ]
+  },
+  {
+    "id": "uturn",
+    "label": "掉头",
+    "positionM": [0, 45],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿测试道路直行", "roadName": "测试道路", "pointsM": [[0, 0], [0, 100]] },
+      { "maneuver": "uturn", "instruction": "在安全位置掉头", "roadName": "测试道路", "pointsM": [[0, 100], [-18, 112], [-36, 100], [-36, 35]] }
+    ]
+  },
+  {
+    "id": "long-chinese",
+    "label": "超长中文",
+    "positionM": [0, 50],
+    "steps": [
+      { "maneuver": "straight", "instruction": "沿这是一条用于验证超长中文指令自动换行和省略号的测试道路继续向前步行", "roadName": "超长中文道路名称测试段", "pointsM": [[0, 0], [0, 115]] },
+      { "maneuver": "slight-right", "instruction": "向右前方进入另一条同样非常长的中文道路名称", "roadName": "另一条超长中文路名", "pointsM": [[0, 115], [65, 175]] }
+    ]
+  },
+  {
+    "id": "no-next-step",
+    "label": "无下一步",
+    "positionM": [0, 72],
+    "steps": [
+      { "maneuver": "arrive", "instruction": "继续前行到达测试终点", "roadName": "", "pointsM": [[0, 0], [0, 95]] }
+    ]
+  }
+]

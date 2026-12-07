@@ -1,0 +1,26 @@
+{
+  "name": "EVEN G2 高德步行导航",
+  "package_id": "com.xiaoyumi.eveng2.amapwalknav.dev",
+  "version": "0.2.0",
+  "description": "EVEN G2 高德步行导航 V0.2.0 RC1 私测版",
+  "author": "zijiechen",
+  "icon": "icon.png",
+  "entrypoint": "index.html",
+  "edition": "202601",
+  "min_app_version": "1.0.0",
+  "min_sdk_version": "0.0.12",
+  "permissions": [
+    {
+      "name": "location",
+      "desc": "获取当前位置，用于步行路线跟踪、偏航重算和到达判断。"
+    },
+    {
+      "name": "network",
+      "desc": "访问高德 Web 服务，搜索中文地点并规划步行路线。",
+      "whitelist": [
+        "https://restapi.amap.com"
+      ]
+    }
+  ],
+  "supported_languages": ["zh"]
+}

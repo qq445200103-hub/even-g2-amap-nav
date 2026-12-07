@@ -1,0 +1,47 @@
+{
+  "status": "1",
+  "info": "OK",
+  "infocode": "10000",
+  "route": {
+    "paths": [
+      {
+        "distance": "180",
+        "cost": { "duration": "150" },
+        "steps": [
+          {
+            "instruction": "沿测试步道向东直行",
+            "road_name": "测试步道",
+            "step_distance": "70",
+            "cost": { "duration": "50" },
+            "navi": { "action": "直行", "assistant_action": "" },
+            "polyline": "120.000000,30.000000;;120.000000,30.000000;损坏点;181.000000,30.000000;120.000500,30.000000"
+          },
+          {
+            "instruction": "左转进入示例路",
+            "road_name": "示例路",
+            "step_distance": "80",
+            "cost": { "duration": "70" },
+            "navi": { "action": "左转", "assistant_action": "" },
+            "polyline": "120.000500,30.000000;120.000500,30.000000;120.000500,30.000500;120.000500,91.000000"
+          },
+          {
+            "instruction": "穿过室内连廊",
+            "road_name": "",
+            "step_distance": "20",
+            "cost": { "duration": "20" },
+            "navi": { "action": "", "assistant_action": "" },
+            "polyline": ""
+          },
+          {
+            "instruction": "到达测试终点",
+            "road_name": "测试终点",
+            "step_distance": "10",
+            "cost": { "duration": "10" },
+            "navi": { "action": "", "assistant_action": "到达目的地" },
+            "polyline": "120.000700,30.000700"
+          }
+        ]
+      }
+    ]
+  }
+}

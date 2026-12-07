@@ -1,0 +1,33 @@
+{
+  "status": "1",
+  "info": "OK",
+  "infocode": "10000",
+  "route": {
+    "paths": {
+      "distance": "15",
+      "cost": { "duration": "9" },
+      "steps": {
+        "step": [
+          {
+            "instruction": "穿过无名通道",
+            "orientation": "",
+            "road_name": "",
+            "step_distance": "5",
+            "cost": { "duration": "3" },
+            "navi": { "action": "", "assistant_action": "", "walk_type": "0" },
+            "polyline": "121.000000,31.000000"
+          },
+          {
+            "instruction": "按现场指示继续",
+            "orientation": null,
+            "road_name": null,
+            "step_distance": "10",
+            "cost": { "duration": "6" },
+            "navi": { "action": "穿越旋转门", "assistant_action": "", "walk_type": "99" },
+            "polyline": "121.000000,31.000000;121.000100,31.000100"
+          }
+        ]
+      }
+    }
+  }
+}

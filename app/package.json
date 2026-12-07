@@ -1,0 +1,33 @@
+{
+  "name": "even-g2-amap-walk-nav",
+  "version": "0.2.0-rc.1",
+  "description": "EVEN G2 高德步行导航 V0.2.0 RC1",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "test:integration": "node --test ../tests/amap-walking.integration.test.js",
+    "dev": "vite",
+    "build": "vite build",
+    "pack": "node tools/pack.mjs",
+    "preview": "vite preview",
+    "qr": "evenhub qr",
+    "simulator": "evenhub-simulator http://localhost:5173",
+    "walk": "node tools/walk-simulator.mjs",
+    "test:walk": "node --test ../tests/pre-release-flow.test.js",
+    "simulator:smoke": "node tools/simulator-smoke.mjs",
+    "snapshot:hud": "node tools/generate-hud-bitmap-snapshots.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.12",
+    "even-toolkit": "^1.1.2"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.1.13",
+    "@evenrealities/evenhub-simulator": "0.8.0",
+    "@napi-rs/canvas": "1.0.5",
+    "vite": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
